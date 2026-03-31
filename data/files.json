@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ns-exe",
+    "name": "네임서버 설정기",
+    "filename": "ns.exe",
+    "size": "36 KB",
+    "description": "이 도구는 Windows PC의 DNS 서버를 <strong>KT DNS</strong>로 자동 설정하여 안정적이고 빠른 인터넷 환경을 손쉽게 구성해 드립니다. 별도의 네트워크 지식 없이 실행만으로 설정이 완료됩니다.",
+    "notice": "<code>ns.exe</code> 실행 시 <strong>관리자 권한</strong>으로 DNS 변경이 정상 적용됩니다. 설정 후 인터넷 연결 이상이 있을 경우 담당자에게 문의해 주세요.",
+    "tags": [
+      { "label": "Windows",    "style": "blue"  },
+      { "label": "DNS 설정",   "style": "blue"  },
+      { "label": "무설치 실행","style": "green" },
+      { "label": "KT DNS",     "style": "gray"  },
+      { "label": "네트워크",   "style": "gray"  }
+    ],
+    "icon": "terminal"
+  }
+]

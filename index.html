@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이지스 자료실</title>
+  <meta name="description" content="이지스 내부 도구 및 유틸리티 자료를 공유하는 공간입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-card: #1c2128;
+      --bg-card-hover: #21262d;
+      --border-default: #30363d;
+      --border-muted: #21262d;
+      --accent: #2563eb;
+      --accent-light: #3b82f6;
+      --accent-glow: rgba(37, 99, 235, 0.25);
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-muted: #484f58;
+      --success: #3fb950;
+      --success-bg: rgba(63, 185, 80, 0.1);
+      --tag-bg: rgba(37, 99, 235, 0.15);
+      --tag-text: #79b8ff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-default);
+      padding: 0 24px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--accent), #1d4ed8);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .header-logo svg {
+      width: 16px;
+      height: 16px;
+      fill: #fff;
+    }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+
+    .header-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid rgba(63, 185, 80, 0.3);
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 72px 24px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-light);
+      background: var(--tag-bg);
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #e6edf3 30%, #8b949e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Main content ── */
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-muted);
+    }
+
+    /* ── File Card ── */
+    .file-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .file-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .file-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(37, 99, 235, 0.2);
+    }
+
+    .file-card-body {
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .file-card-notice {
+      margin: 0 24px 20px;
+      padding: 12px 16px;
+      background: rgba(139, 148, 158, 0.05);
+      border: 1px solid var(--border-muted);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .file-card-notice strong {
+      color: var(--text-primary);
+    }
+
+    .file-card-notice code {
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 12px;
+      background: rgba(255,255,255,0.07);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--tag-text);
+    }
+
+    .file-icon-wrap {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(29, 78, 216, 0.1));
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .file-icon-wrap svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--accent-light);
+    }
+
+    .file-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .file-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .file-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .file-desc strong {
+      color: var(--text-primary);
+    }
+
+    .file-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .tag-blue  { background: var(--tag-bg); color: var(--tag-text); border: 1px solid rgba(37, 99, 235, 0.25); }
+    .tag-gray  { background: rgba(139, 148, 158, 0.1); color: var(--text-secondary); border: 1px solid rgba(139, 148, 158, 0.2); }
+    .tag-green { background: var(--success-bg); color: var(--success); border: 1px solid rgba(63, 185, 80, 0.25); }
+
+    .file-meta {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .file-size {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .dl-btn:hover {
+      background: var(--accent-light);
+      box-shadow: 0 0 16px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    .dl-btn:active { transform: translateY(0); }
+
+    .dl-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border-muted);
+      padding: 0;
+    }
+
+    .footer-contact {
+      background: var(--bg-secondary);
+      padding: 28px 24px;
+    }
+
+    .footer-contact-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .footer-contact-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .footer-contact-label svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--accent-light);
+      flex-shrink: 0;
+    }
+
+    .footer-phones {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .phone-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .phone-number {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.3px;
+    }
+
+    .phone-desc {
+      font-size: 11px;
+      color: var(--text-primary);
+    }
+
+    .phone-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border-default);
+      align-self: center;
+    }
+
+    .footer-copy {
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .hero { padding: 52px 24px 40px; }
+
+      .file-card-body {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .file-meta {
+        align-items: flex-start;
+        flex-direction: row;
+      }
+
+      .footer-contact-inner {
+        gap: 16px;
+      }
+
+      .footer-phones {
+        gap: 12px;
+      }
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up { animation: fadeUp 0.5s ease both; }
+    .fade-up-delay { animation: fadeUp 0.5s ease 0.1s both; }
+
+    /* Loading skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 12px;
+      height: 120px;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="header-logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+        </svg>
+      </div>
+      <span class="header-title">이지스 자료실</span>
+      <span class="header-badge">● 운영 중</span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero fade-up">
+    <div class="hero-eyebrow">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      내부 유틸리티 배포 채널
+    </div>
+    <h1>이지스 자료실</h1>
+  </section>
+
+  <!-- Main -->
+  <main>
+    <div class="section-header fade-up-delay">
+      <h2>📂 다운로드</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- 파일 목록은 JS가 JSON을 읽어 렌더링 -->
+    <div class="file-grid" id="file-grid">
+      <div class="skeleton"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-contact">
+      <div class="footer-contact-inner">
+        <div class="footer-contact-label">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+          고객센터
+        </div>
+        <div class="footer-phones">
+          <div class="phone-item">
+            <span class="phone-desc">대표 번호</span>
+            <span class="phone-number">1566-5643</span>
+          </div>
+          <div class="phone-divider"></div>
+          <div class="phone-item">
+            <span class="phone-desc">직통 번호</span>
+            <span class="phone-number">02-6281-7170~1</span>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copy">
+      © 2026 이지스 자료실 &nbsp;·&nbsp; Created by sanguneo
+    </div>
+  </footer>
+
+  <script>
+    // SVG 아이콘 맵
+    const ICONS = {
+      terminal: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                   <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
+                 </svg>`,
+      download: `<svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>`
+    };
+
+    // 카드 HTML 생성
+    function buildCard(file) {
+      const tags = file.tags.map(t =>
+        `<span class="tag tag-${t.style}">${t.label}</span>`
+      ).join('');
+
+      const notice = file.notice
+        ? `<div class="file-card-notice">📋 ${file.notice}</div>`
+        : '';
+
+      return `
+        <div class="file-card fade-up" id="card-${file.id}">
+          <div class="file-card-body">
+            <div class="file-icon-wrap">
+              ${ICONS[file.icon] || ICONS.terminal}
+            </div>
+            <div class="file-info">
+              <div class="file-name">${file.name}</div>
+              <div class="file-desc">${file.description}</div>
+              <div class="file-tags">${tags}</div>
+            </div>
+            <div class="file-meta">
+              <span class="file-size">${file.filename} · ${file.size}</span>
+              <a class="dl-btn"
+                 href="${file.filename}"
+                 download="${file.filename}"
+                 id="download-${file.id}">
+                ${ICONS.download}
+                다운로드
+              </a>
+            </div>
+          </div>
+          ${notice}
+        </div>`;
+    }
+
+    // JSON 로드 후 렌더링
+    fetch('data/files.json')
+      .then(r => r.json())
+      .then(files => {
+        const grid = document.getElementById('file-grid');
+        grid.innerHTML = files.map(buildCard).join('');
+      })
+      .catch(() => {
+        document.getElementById('file-grid').innerHTML =
+          `<p style="color:var(--text-secondary);font-size:14px;">파일 목록을 불러올 수 없습니다.</p>`;
+      });
+  </script>
+
+</body>
+</html>
